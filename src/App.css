@@ -1,38 +1,167 @@
-.App {
-  text-align: center;
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  height: 100vh;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+/* 🔥 Glass container */
+.container {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 25px;
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Heading */
+h1 {
+  text-align: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Input */
+input {
+  width: 65%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
 }
+
+/* Buttons */
+button {
+  margin: 5px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Todo items */
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding: 10px;
+
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+
+  transition: 0.3s;
+}
+
+.todo-item:hover {
+  transform: scale(1.03);
+}
+
+/* Delete button */
+.delete-btn {
+  background: rgba(255, 0, 0, 0.4);
+}
+
+/* Dark mode */
+.dark {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.container:hover {
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.todo-item{
+  animation: fadeIn 0.4s ease;
+  transition: all 0.3s ease;
+}
+
+@keyframes fadeIn
+{
+ from{
+  opacity: 0;
+  transform: translateY(10px);
+ }
+ to{
+  opacity: 1;
+  transform: translateY(0);
+ }
+}
+
+.todo-item:hover{
+  transform: scale(1.04);
+  box-shadow: 0 5px 20px rgba(255, 255, 255, 0.2);
+}
+
+button{
+  transition: scale(0.9);
+}
+input:focus{
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.fade-out{
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.3s ease;
+}
+
+button{
+  background: linear-gradient(135deg, #ff7eb3, #ff758c);
+  color: white;
+  font-weight: bold;
+}
+
+button:hover{
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.top-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.top-bar input {
+  flex: 1;
+}
+
+.filters {
+  margin: 10px 0;
+}
+
+.filters button {
+  margin-right: 5px;
+}
+
+.filters .active {
+  background: black;
+}
+
+.actions {
+  display: flex;
+  gap: 5px;
+}
+
